@@ -1,0 +1,44 @@
+{
+  "name": "prose.sh_workspace",
+  "version": "1.0.0",
+  "description": "A workspace to make css development for your prose.sh blog easier.",
+  "main": "index.js",
+  "scripts": {
+    "test": "./node_modules/csslint/dist/cli.js --ignore=empty-rules,ids,order-alphabetical _styles.css",
+    "prepare": "husky",
+    "server": "node_modules/local-web-server/bin/cli.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/anoduck/prose.sh_workspace.git"
+  },
+  "keywords": [
+    "prose.sh",
+    "css",
+    "workspace",
+    "blog",
+    "styling",
+    "pico"
+  ],
+  "author": "Anoduck, The Anonymous Duck",
+  "license": "MIT",
+  "bugs": {
+    "url": "https://github.com/anoduck/prose.sh_workspace/issues"
+  },
+  "homepage": "https://github.com/anoduck/prose.sh_workspace#readme",
+  "devDependencies": {
+    "commitizen": "^4.3.1",
+    "csslint": "^1.0.5",
+    "cz-conventional-changelog": "^3.3.0",
+    "husky": "^9.1.7",
+    "prettier": "^3.6.2"
+  },
+  "dependencies": {
+    "local-web-server": "^5.4.0"
+  },
+  "config": {
+    "commitizen": {
+      "path": "./node_modules/cz-conventional-changelog"
+    }
+  }
+}

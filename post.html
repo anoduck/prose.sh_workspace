@@ -1,0 +1,166 @@
+
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset='utf-8'>
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>Risc-V Mixer Part 2: Second part of my series on the PineTab-V Tablet.</title>
+
+        <meta name="keywords" content="blog, blogging, write, writing, hackers, developers, terminal" />
+
+        
+
+<link rel="icon" href="/favicon.ico">
+
+
+<meta name="description" content="Second part of my series on the PineTab-V Tablet." />
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="prose.sh">
+<meta property="og:url" content="https://anoduck.prose.sh/Risc-V_mixer2">
+<meta property="og:title" content="Risc-V Mixer Part 2">
+<meta property="og:description" content="Second part of my series on the PineTab-V Tablet.">
+
+
+<meta itemprop="image" content="/Pinetabv_1.jpg" />
+<meta property="og:image" content="/Pinetabv_1.jpg" />
+
+<meta name="twitter:image" content="/Pinetabv_1.jpg" />
+
+
+
+<meta property="twitter:card" content="summary">
+
+<meta property="twitter:url" content="https://anoduck.prose.sh/Risc-V_mixer2">
+<meta property="twitter:title" content="Risc-V Mixer Part 2">
+<meta property="twitter:description" content="Second part of my series on the PineTab-V Tablet.">
+
+<link rel="stylesheet" href="./syntax.css" />
+
+<link rel="stylesheet" href="./smol.css" />
+
+<link rel="stylesheet" href="./_styles.css" />
+
+    </head>
+    <body id="post" class="Risc-V_mixer2">
+<header>
+    <h1 class="text-2xl font-bold">Risc-V Mixer Part 2</h1>
+    <p class="font-bold m-0">
+        <span id="publish-at">
+          <time datetime="2025-10-03T00:00:00Z">2025-10-03</time>
+          <span>&middot;</span>
+        </span>
+        <a href="https://anoduck.prose.sh">Recent Quackings</a>
+    </p>
+    <blockquote>Second part of my series on the PineTab-V Tablet.</blockquote>
+    <hr />
+</header>
+<main>
+    <article class="md">
+        <h2 id="toc">Table of Contents</h2>
+<ul id="toc-list">
+<li>
+<a href="#2025-10-02" rel="nofollow">2025-10-02</a><ul>
+<li>
+<a href="#no-recovery-effort-was-not-required" rel="nofollow">No recovery effort was not required.</a></li>
+<li>
+<a href="#tunneling-in-with-tio-on-the-uart-controller" rel="nofollow">Tunneling in with tio on the UART controller</a></li>
+<li>
+<a href="#fixing-gnome-and-showing-of-error-messages" rel="nofollow">Fixing Gnome and Showing of Error Messages.</a><ul>
+<li>
+<a href="#finishing-system-upgrades" rel="nofollow">Finishing System Upgrades</a></li>
+<li>
+<a href="#reinstalling-manufacturers-drivers" rel="nofollow">Reinstalling Manufacturers Drivers</a></li>
+</ul>
+</li>
+<li>
+<a href="#system-reboot-and-closing-up" rel="nofollow">System Reboot and Closing up.</a></li>
+</ul>
+</li>
+</ul>
+<pre class="chroma"><code><span class="line"><span class="ln">1</span><span class="cl">#  ____  _            __     __  __  __ _
+</span></span><span class="line"><span class="ln">2</span><span class="cl"># |  _ \(_)___  ___   \ \   / / |  \/  (_)_  _____ _ __
+</span></span><span class="line"><span class="ln">3</span><span class="cl"># | |_) | / __|/ __|___\ \ / /  | |\/| | \ \/ / _ \ &#39;__|
+</span></span><span class="line"><span class="ln">4</span><span class="cl"># |  _ &lt;| \__ \ (_|_____\ V /   | |  | | |&gt;  &lt;  __/ |
+</span></span><span class="line"><span class="ln">5</span><span class="cl"># |_| \_\_|___/\___|     \_/    |_|  |_|_/_/\_\___|_|
+</span></span></code></pre><h1 id="back-to-normal-operations">Back to Normal Operations <a class="anchor" href="#back-to-normal-operations" rel="nofollow">#</a></h1>
+<h2 id="2025-10-02">2025-10-02 <a class="anchor" href="#2025-10-02" rel="nofollow">#</a></h2>
+<h3 id="no-recovery-effort-was-not-required">No recovery effort was not required. <a class="anchor" href="#no-recovery-effort-was-not-required" rel="nofollow">#</a></h3>
+<p>Quickly running out of time to make this update, but nonetheless lets see what can get written down.</p>
+<p>As the title indicates, everything was working except Gnome, which was the cause of the error messages that was
+previously seen the day before. This did cause one significant complication not previously forseen. Since
+the network-manager daemon is configured to run as a userlevel service, and the user was unable to &#34;login&#34;, then the
+network-manager was not started. So, there was no way to tunnel into the tablet through the network.</p>
+<h3 id="tunneling-in-with-tio-on-the-uart-controller">Tunneling in with tio on the UART controller <a class="anchor" href="#tunneling-in-with-tio-on-the-uart-controller" rel="nofollow">#</a></h3>
+<p>Thankfully, Pine64 foresaw this dilemna and provided the user with a solution, the PineTab USB UART Controller, and I
+have to admit, it is pretty swanky. Using it gives one access to a console for early boot and kernel messages, then
+switches over to <code>TTY1</code> once systemd has started up. I imagine there is probably the option to send a <code>reset</code> command
+and have the entire system reboot if need be. So, once it was connected, and the system was powered on, all that was
+needed was for the user to use a serial terminal to connect to the device.</p>
+<p><img src="https://placehold.co/400x200/" alt="PineTab USB UART Controler"></p>
+<p>I have used a few of the serial terminal emulators out there. First, I started off with using <code>cu</code>, which was very
+basic. Then I tried out <code>minicom</code>, which was feature packed, and really impressive, but had a set of keybinds I was
+unfamiliar with. This time I tried out <a href="https://github.com/tio/tio" rel="nofollow">tio</a> which is what pine64’s wiki reccommended, and
+feel like I won the lottery. The keybinds were still similar to minicom, but easier to figure out, and the interface
+was more intuitive than minicom’s. So I simply tunneled in.</p>
+<pre class="chroma"><code><span class="line"><span class="ln">1</span><span class="cl">tio /dev/ttyUSB0
+</span></span></code></pre><p>Immediately I was connected with <code>TTY1</code> and I was back in business baby!</p>
+<h3 id="fixing-gnome-and-showing-of-error-messages">Fixing Gnome and Showing of Error Messages. <a class="anchor" href="#fixing-gnome-and-showing-of-error-messages" rel="nofollow">#</a></h3>
+<p>Working the terminal was more cumbersome than usual, as wither the UART device or tio’s settings reduced terminal width
+to 80 pixels. As soon as I was logged in this error message begin appearing on the terminal.</p>
+<pre class="chroma"><code><span class="line"><span class="ln">1</span><span class="cl">Skip gain error setting in scan status
+</span></span></code></pre><p>There was no way to discover what was causing it from my experience, and eventually through the process of updating
+everything, it simply disappeared.</p>
+<h4 id="finishing-system-upgrades">Finishing System Upgrades <a class="anchor" href="#finishing-system-upgrades" rel="nofollow">#</a></h4>
+<p>Assuming what caused Gnome to fail were the additional upgrades whose installation was previously postponed, <code>apt full-upgrade --allow-insecure-repositories</code> was run, and those packages was successfully installed. Once during the
+installation process, a prompt asked if the user’s current settings for something should be kept, or should the new
+system version be installed. In these instances, I have learned to have the two versions diffed to the console (usually
+option <code>D</code>), and inspect the differences. Only then do I continue to choose one, and continue to through the
+installation. Another error seen during installation was an error regarding missing drivers for the &#34;VPU&#34; device. Which
+apparently was resolved in the next step.</p>
+<h4 id="reinstalling-manufacturers-drivers">Reinstalling Manufacturers Drivers <a class="anchor" href="#reinstalling-manufacturers-drivers" rel="nofollow">#</a></h4>
+<p>The next step was more or less a measure of assurity. In order to make sure the upgrade process did not overwrite any of
+the manufacturer’s provided drivers and kernel modules, they would be reinstalled, overwriting any modifications
+performed by <code>apt full-upgrade</code>. These packages came with the tablet and were placed in the root user’s home directory
+in a folder titled &#34;pinetab-6.6&#34;. Well, actually they are located at <code>pinetab-6.6/out</code>, but who’s counting. I only was
+able to attempt to install one of these, the &#34;VPU&#34; driver, before having my attention drawn elsewhere.</p>
+<h3 id="system-reboot-and-closing-up">System Reboot and Closing up. <a class="anchor" href="#system-reboot-and-closing-up" rel="nofollow">#</a></h3>
+<p>When my thoughts returned to the task at hand I disovered the system had been issued the reboot command, which was
+successful.</p>
+<p>Since the tablet was in another room, rather than get up and see if gnome successfully started up, I tested if the
+device was connected to the network, by tunneling into it with ssh. It was one of the small victories of the day to see
+the prompt show up after the connection was successful.</p>
+<p>It appears like everything was successful, as there are no unusual error messages appearing in syslog, and no error
+messages are making their way into the terminal sessions. Gnome was confirmed to be working, and I was able to log in as
+usual.</p>
+<p>Now that I have a functioning installation of Debian sid, next I need to set the tablet up for development and load all
+my personal dotfiles on it.</p>
+<p><a href="/Risc-V_Mixer" rel="nofollow">Part 1</a></p>
+
+
+        <div class="tags">
+          
+              <code class="pill tag"><a href="https://anoduck.prose.sh?tag=riscv">#riscv</a></code>
+          
+              <code class="pill tag"><a href="https://anoduck.prose.sh?tag=pinetab">#pinetab</a></code>
+          
+        </div>
+
+        <div id="last-updated" class="text-sm">
+          last updated: <time datetime="2025-10-03T15:05:10Z">2025-10-03</time>
+        </div>
+<!-- Footer -->
+        <div id="post-footer"><hr>
+<p><a href="https://anoduck.prose.sh" rel="nofollow">Home</a></p>
+</div>
+    </article>
+</main>
+
+<footer>
+    <hr />
+    published with <a href=//prose.sh>prose.sh</a>
+</footer>
+
+</body>
+</html>
+
