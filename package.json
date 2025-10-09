@@ -6,7 +6,8 @@
   "scripts": {
     "test": "./node_modules/csslint/dist/cli.js --ignore=empty-rules,ids,order-alphabetical _styles.css",
     "prepare": "husky",
-    "server": "node_modules/local-web-server/bin/cli.js"
+    "server": "node_modules/local-web-server/bin/cli.js",
+    "publish": "rsync ./_styles.css prose.sh:/"
   },
   "repository": {
     "type": "git",

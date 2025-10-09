@@ -1,4 +1,4 @@
-<h1 align="center">Welcome to prose.sh_workspace 👋</h1>
+<h1 align="center">Welcome to the prose.sh workspace 👋</h1>
 <p>
   <img alt="Version" src="https://img.shields.io/badge/version-1.0.0-blue.svg?cacheSeconds=2592000" />
   <a href="https://github.com/anoduck/prose.sh_workspace#readme" target="_blank">
@@ -8,7 +8,7 @@
     <img alt="Maintenance" src="https://img.shields.io/badge/Maintained%3F-yes-green.svg" />
   </a>
   <a href="https://anoduck.mit-license.org" target="_blank">
-    <img alt="License: MIT" src="https://img.shields.io/github/license/anoduck/prose.sh_workspace" />
+    <img alt="License: MIT" src="https://img.shields.io/badge/License-MIT-yellow.svg" />
   </a>
 </p>
 
@@ -16,16 +16,55 @@
 
 ### 🏠 [Homepage](https://github.com/anoduck/prose.sh_workspace#readme)
 
+Am I supposed to put the description, before or after the homepage heading? IDNK???
+
+Prose.sh is a great place for cool kids like me to host blogs that they forget about for a year at a time.
+So, I created this little workspace to make working with the css design easier.
+
+#### File Tree
+
+There are three other css files that provide styling for your blog which are not customizable.
+
+1. smol.css
+2. blog.css
+3. syntax.css
+
+Your custom styles are to be placed in `_style.css`.
+
+`index.html` is the homepage for your blog.
+`post.html` is an example post for your blog.
+
 ## Install
+
+Running `npm install` will install all the needed dependencies for the framework.
 
 ```sh
 npm install
 ```
 
+## Usage
+
+Running `npm run server` will launch a developement server which will allow you to see changes as your customize
+the css file.
+
+```bash
+npm run server
+```
+
 ## Run tests
+
+Basically, lints your css file for errors.
 
 ```sh
 npm run test
+```
+
+### Publish
+
+Running `npm run publish` will upload the `_styles.css` to your blog if you have configured it.
+
+```bash
+npm run publish
 ```
 
 ## Author
